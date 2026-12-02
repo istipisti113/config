@@ -238,6 +238,11 @@ in{
     alsa.enable = true;
     pulse.enable = true;
     wireplumber.enable = true;
+    extraConfig.pipewire."10-clock-rate" = {
+      "context.properties" = {
+        "default.clock.allowed-rates" = [ 48000 ];
+      };
+    };
   };
 
   fonts.packages = [
@@ -261,6 +266,10 @@ in{
     stdenv.cc.cc.lib
   ];
 
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
 
   programs.steam = {
     enable = true;
@@ -286,14 +295,14 @@ in{
   programs.sway = {
     enable = true;
     xwayland.enable = true;
-    #waylandbackend = "vulkan";
-    #    extraSessionCommands = ''
-    #      export __NV_PRIME_RENDER_OFFLOAD=1
-    #export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
-    #export __GLX_VENDOR_LIBRARY_NAME=nvidia
-    #export __VK_LAYER_NV_optimus=NVIDIA_only
-    #export WLR_RENDERER=vulkan
-    #    '';
+    wrapperFeatures.gtk = true;
+    extraSessionCommands = ''
+      export __NV_PRIME_RENDER_OFFLOAD=1
+      export __VK_LAYER_NV_optimus=NVIDIA_only
+      export WLR_RENDERER=vulkan
+    '';
+    # export __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0
+    #  export __GLX_VENDOR_LIBRARY_NAME=nvidia
   };
 
   hardware.rtl-sdr.enable = false;
@@ -333,10 +342,10 @@ in{
       sync.enable = false;
       intelBusId = "PCI:0:2:0";
       nvidiaBusId = "PCI:1:0:0";
-      #   offload = {
-      #     enable = true;
-      #     enableOffloadCmd = true;
-      #   };
+         offload = {
+           enable = true;
+           enableOffloadCmd = true;
+         };
     };
   };
     #hardware.nvidia = {
@@ -411,8 +420,8 @@ in{
       #];
       #boot.blacklistedKernelModules = [ "i915" ];
       nixpkgs.config.allowUnfree = lib.mkOverride 0 true;
-      #boot.kernelPackages = lib.mkForce pkgs.linuxPackages; # LTS
-      boot.kernelPackages = lib.mkForce pkgs.linuxPackages_zen; # zen
+      boot.kernelPackages = lib.mkForce pkgs.linuxPackages; # LTS
+      #boot.kernelPackages = lib.mkForce pkgs.linuxPackages_zen; # zen
       #nixpkgs.config.nvidia.acceptLicense = lib.mkOverride 0 true;
       #nixpkgs.config.allowUnfreePredicate = _: true;
       hardware.nvidia = {
@@ -425,7 +434,6 @@ in{
         #  settingsSha256 = "sha256-QzT8Cw1luuZGP9DUje3HN/0ngiayqHURj+bqPsxlJ5w=";
         #  persistencedSha256 = "sha256-3JQBaNmkwxvCXv9q8aHKas6VZM/JjLsuilC2t7ET0u0=";
         #};
-        #vulkan.enable = true;
         modesetting.enable =  true;
         nvidiaSettings = true;
         open = lib.mkForce false;

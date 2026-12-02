@@ -52,7 +52,8 @@
     pix
     direnv
 
-    orca-slicer
+    #orca-slicer
+    unstable.orca-slicer
     (heroic.override {
       extraPkgs = pkgs': with pkgs'; [
         gamescope
@@ -129,5 +130,12 @@
     patchelf
     dust
     kiwix
+
+    wine
+    gcc
+    clang
+    ncurses
+
+    localsend
   ];
 }
